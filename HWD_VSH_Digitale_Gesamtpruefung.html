@@ -1,0 +1,1429 @@
+<!doctype html><html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HWD – Simulationsprüfung Rechnungswesen</title><style>
+:root{font-family:Arial,sans-serif;color:#183642;background:#eef3f4;line-height:1.55}*{box-sizing:border-box}body{margin:0}header{background:#193c4a;color:white;padding:22px max(20px,calc((100vw - 1120px)/2));}header h1{font-size:1.55rem;margin:0}header p{margin:5px 0 0;color:#d9e6e9}main{max-width:1160px;margin:22px auto;padding:0 18px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px}aside,article{background:white;border:1px solid #ccd8dc;border-radius:12px;padding:20px}aside{align-self:start;position:sticky;top:12px}h2{margin:0 0 12px;font-size:1.35rem;line-height:1.3}h3{font-size:1.05rem;margin:18px 0 8px}p{margin:0 0 14px}button,select,input{font:inherit}button{cursor:pointer;border:1px solid #9eafb5;background:white;color:#193c4a;border-radius:6px;padding:8px 13px}button:hover{background:#edf4f6}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #c48a29;outline-offset:2px}button.primary{background:#193c4a;color:white;border-color:#193c4a}button:disabled{opacity:.45;cursor:not-allowed}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.grid button{padding:6px 0}.grid button.done{background:#e1eee8;border-color:#60917d}.grid button.current{outline:2px solid #193c4a;outline-offset:1px;font-weight:bold}.meta{font-size:.85rem;color:#52656d}.progress{height:7px;background:#e1e8eb;border-radius:4px;margin:8px 0 15px}.progress div{height:100%;background:#477c6e;border-radius:4px}.choice{display:flex;align-items:flex-start;gap:10px;border:1px solid #d4dfe2;padding:11px 12px;border-radius:7px;margin:8px 0;cursor:pointer}.choice input{margin:5px 0 0;flex:none;accent-color:#193c4a}.choice:has(input:checked){background:#e9f2f4;border-color:#7196a3}.field{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #e0e7e9}.field label{font-weight:600;font-size:.94rem}select,input[type=text]{width:100%;min-width:0;padding:8px;border:1px solid #9eafb5;border-radius:5px;background:white;color:#183642} .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:24px}.bank{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 16px}.chip{border:1px solid #a6bdc5;background:#edf4f6;padding:8px;border-radius:6px;cursor:grab;font-size:.9rem}.dropactive{outline:2px dashed #477c6e}.result{border-top:1px solid #dbe3e6;padding:14px 0}.good{color:#22664f}.bad{color:#9b2929}.score{font-size:2rem;font-weight:bold}.answerline{font-size:.92rem;padding:5px 0}.ex{background:#f0f5f5;padding:12px;border-radius:6px;margin-top:10px}.scrolltable{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cdd9dc;padding:7px;text-align:left}th{background:#eaf0f2;font-size:.85rem}td input,td select{min-width:78px}.note{font-size:.86rem;color:#52656d}.foot{max-width:1120px;margin:10px auto 25px;padding:0 20px;font-size:.8rem;color:#52656d}@media(max-width:800px){main{grid-template-columns:1fr}aside{position:static}.grid{grid-template-columns:repeat(8,1fr)}.field{grid-template-columns:1fr}.actions button{flex:1}}@media print{aside,.actions,header .meta,button{display:none!important}main{display:block}article{border:none}body{background:white}.result{break-inside:avoid}}
+</style></head><body><header><h1>HWD · Simulationsprüfung</h1><p>Rechnungswesen und Controlling · 32 Aufgaben · 98 Punkte</p><p class="meta" style="color:#d9e6e9">Private Übungsfassung nach bereitgestellten VSH-Aufgaben · keine offizielle Prüfungsplattform</p></header><main><aside><h2>Fragenübersicht</h2><div id="progressText" class="meta"></div><div class="progress"><div id="progressBar"></div></div><div class="grid" id="nav"></div><p class="note" style="margin-top:15px">Grün: Aufgabe vollständig bearbeitet. Antworten werden in diesem Browser gespeichert, sofern verfügbar.</p><button id="finish" class="primary" style="width:100%">Prüfung auswerten</button><button id="reset" style="width:100%;margin-top:8px">Neu starten</button><p class="note" style="margin-top:12px">Teilfelder gleich gewichtet; Mehrfachauswahl nur bei komplett korrekter Auswahl. Kein offizieller VSH-Bewertungsschlüssel.</p></aside><article id="panel" aria-live="polite"></article></main><div class="foot">Offline nutzbar · keine Datenübermittlung · Eingabe bei Zahlen z. B. 3200.00 oder 3'200.00</div><script>
+'use strict';
+const Q=[
+  {
+    "title": "Kennzahlen der Investitionsrechnung",
+    "pts": 4,
+    "body": "KickZone in Luzern plant Investitionen in Kunstrasen und Beleuchtung. Der [1] gibt den heutigen Wert der zukünftigen [2] abzüglich der Anfangsinvestition an und dient als Entscheidungskriterium. Die [3] zeigt, nach wie vielen Jahren die anfängliche Auszahlung zurückgeflossen ist; die statische Methode berücksichtigt die [4] der Zahlungen nicht.",
+    "fields": [
+      {
+        "label": "Lücke 1",
+        "options": [
+          "Nominalwert",
+          "Endwert",
+          "Marktwert",
+          "Kapitalwert",
+          "Buchwert"
+        ],
+        "answer": "Kapitalwert"
+      },
+      {
+        "label": "Lücke 2",
+        "options": [
+          "Auszahlungen",
+          "Einzahlungsüberschüsse",
+          "Aufwendungen",
+          "Umsatz",
+          "Erträge"
+        ],
+        "answer": "Einzahlungsüberschüsse"
+      },
+      {
+        "label": "Lücke 3",
+        "options": [
+          "Nutzungsdauer",
+          "Abschreibungsdauer",
+          "Projektlaufzeit",
+          "Kapitalbindungsdauer",
+          "Amortisationsdauer"
+        ],
+        "answer": "Amortisationsdauer"
+      },
+      {
+        "label": "Lücke 4",
+        "options": [
+          "Diskontierung",
+          "Besteuerung",
+          "Periodisierung",
+          "Konsolidierung",
+          "Inventur"
+        ],
+        "answer": "Diskontierung"
+      }
+    ],
+    "ex": "Kapitalwert = Barwert der Rückflüsse (inkl. allfälligem Restwert) − Anfangsinvestition. Einzahlungsüberschuss = Einzahlungen − Auszahlungen. Die statische Amortisation misst die Rückflussdauer ohne Abzinsung.",
+    "kind": "fields"
+  },
+  {
+    "title": "Offerte II",
+    "pts": 2,
+    "body": "Stimmt die Aussage? «In der Schweiz beträgt der MWST-Normalsatz 8.1 % und wird auf den Nettopreis (Bruttoverkaufspreis exkl. MWST) berechnet, um den Endpreis zu bestimmen.»",
+    "fields": [
+      {
+        "label": "Antwort",
+        "options": [
+          "Ja",
+          "Nein"
+        ],
+        "answer": "Ja"
+      }
+    ],
+    "ex": "Nettopreis × 1.081 = Preis inkl. MWST; Rückrechnung: Bruttopreis ÷ 1.081. Beispiel: CHF 100 + CHF 8.10 = CHF 108.10.",
+    "kind": "single"
+  },
+  {
+    "title": "Kapitalwert berechnen",
+    "pts": 2,
+    "body": "Kapitaleinsatz CHF 480'000; jährlicher Cashflow CHF 110'000 während 6 Jahren; Zinssatz 10 %; Abzinsungsfaktor 0.5645; Rentenbarwertfaktor 4.3553; Liquidationserlös CHF 0. Berechnen und beurteilen Sie den Kapitalwert.",
+    "fields": [
+      {
+        "label": "Antwort",
+        "options": [
+          "−480'000 + (110'000 × 4.3553) = −917; dynamisch nicht lohnend",
+          "−480'000 + (110'000 × 4.3553) = 479'083; dynamisch nicht lohnend",
+          "−480'000 + (110'000 × 4.3553) = 479'083; dynamisch lohnend, statisch nicht",
+          "480'000 + (110'000 × 0.5645) = 542'095; dynamisch lohnend",
+          "−480'000 + (110'000 × 4.3553 × 0.5645) = −209'558; dynamisch nicht lohnend"
+        ],
+        "answer": "−480'000 + (110'000 × 4.3553) = −917; dynamisch nicht lohnend"
+      }
+    ],
+    "ex": "110'000 × 4.3553 = 479'083 (Barwert aller Cashflows). 0 × 0.5645 = 0. 479'083 − 480'000 = −917. Die geforderte Verzinsung wird nicht erreicht. Der Rentenbarwertfaktor enthält bereits die Abzinsung.",
+    "kind": "single"
+  },
+  {
+    "title": "Bilanz und Erfolgsrechnung III",
+    "pts": 3,
+    "body": "Beurteilen Sie jede Aussage als richtig oder falsch.",
+    "fields": [
+      {
+        "label": "Die Eröffnungsbilanz am 01.01. ist immer leer, da die Bilanz keine Bestandsrechnung ist.",
+        "options": [
+          "Richtig",
+          "Falsch"
+        ],
+        "answer": "Falsch"
+      },
+      {
+        "label": "Das Umlaufvermögen befindet sich in der Bilanz.",
+        "options": [
+          "Richtig",
+          "Falsch"
+        ],
+        "answer": "Richtig"
+      },
+      {
+        "label": "Das Konto Abschreibungen gehört in die Erfolgsrechnung.",
+        "options": [
+          "Richtig",
+          "Falsch"
+        ],
+        "answer": "Richtig"
+      },
+      {
+        "label": "Stille Reserven können beim Vornehmen von Abschreibungen entstehen.",
+        "options": [
+          "Richtig",
+          "Falsch"
+        ],
+        "answer": "Richtig"
+      },
+      {
+        "label": "Verbindlichkeiten aus Lieferungen und Leistungen sind in der Regel langfristiges Fremdkapital.",
+        "options": [
+          "Richtig",
+          "Falsch"
+        ],
+        "answer": "Falsch"
+      },
+      {
+        "label": "Rückstellungen müssen gemäss OR immer aufgelöst werden, wenn kein relevanter Grund vorliegt.",
+        "options": [
+          "Richtig",
+          "Falsch"
+        ],
+        "answer": "Falsch"
+      }
+    ],
+    "ex": "1: Bilanzbestände werden übernommen. 2: UV = Aktiven. 3: Abschreibungen = Aufwand. 4: Überhöhte Abschreibungen können stille Reserven bilden. 5: VLL sind meist kurzfristiges FK. 6: Art. 960e Abs. 4 OR: Nicht mehr begründete Rückstellungen müssen nicht aufgelöst werden.",
+    "kind": "fields"
+  },
+  {
+    "title": "Verwaltungs- und Vertriebskostenzuschlagssatz",
+    "pts": 1,
+    "body": "Einzelmaterial CHF 6'000'000; Einzellöhne CHF 2'000'000; Materialgemeinkosten CHF 1'500'000; Fertigungsgemeinkosten CHF 3'000'000; Verwaltungs- und Vertriebsgemeinkosten CHF 2'500'000. Berechnen Sie den Zuschlagssatz (Basis Herstellkosten).",
+    "fields": [
+      {
+        "label": "Antwort",
+        "options": [
+          "22 %",
+          "15 %",
+          "20 %",
+          "18 %"
+        ],
+        "answer": "20 %"
+      }
+    ],
+    "ex": "Herstellkosten = 6'000'000 + 1'500'000 + 2'000'000 + 3'000'000 = 12'500'000. VVGK × 100 ÷ HK = 2'500'000 × 100 ÷ 12'500'000 = 20 %.",
+    "kind": "single"
+  },
+  {
+    "title": "Bilanz und Erfolgsrechnung I",
+    "pts": 3,
+    "body": "Beurteilen Sie jede Aussage als richtig oder falsch.",
+    "fields": [
+      {
+        "label": "Die Bilanz stellt die Vermögenslage eines Unternehmens dar.",
+        "options": [
+          "Richtig",
+          "Falsch"
+        ],
+        "answer": "Richtig"
+      },
+      {
+        "label": "Die Erfolgsrechnung ist eine Zeitpunktrechnung.",
+        "options": [
+          "Richtig",
+          "Falsch"
+        ],
+        "answer": "Falsch"
+      },
+      {
+        "label": "Abschreibungen können direkt oder indirekt gebucht werden.",
+        "options": [
+          "Richtig",
+          "Falsch"
+        ],
+        "answer": "Richtig"
+      },
+      {
+        "label": "Ein allfälliges Aktienkapital muss bei der Gründung immer vollständig einbezahlt sein.",
+        "options": [
+          "Richtig",
+          "Falsch"
+        ],
+        "answer": "Falsch"
+      },
+      {
+        "label": "Rückstellungen sind genau wie FLL im Umlaufvermögen zu finden.",
+        "options": [
+          "Richtig",
+          "Falsch"
+        ],
+        "answer": "Falsch"
+      },
+      {
+        "label": "In der Erfolgsrechnung werden Kosten und Erlöse gegenübergestellt.",
+        "options": [
+          "Richtig",
+          "Falsch"
+        ],
+        "answer": "Falsch"
+      }
+    ],
+    "ex": "1: Bilanz zeigt Vermögen und Finanzierung. 2: ER = Zeitraumrechnung. 3: Direkt über Anlagekonto, indirekt über Wertberichtigung. 4: AG: mindestens CHF 50'000 und 20 % des Nennwerts jeder Aktie liberieren (Art. 632 OR). 5: Rückstellungen = FK. 6: FIBU unterscheidet Aufwand und Ertrag, BEBU Kosten und Leistungen.",
+    "kind": "fields"
+  },
+  {
+    "title": "Nutzschwelle berechnen",
+    "pts": 3,
+    "body": "Das Kinder-Areal mit Hüpfburg, Bällebad und Trampolin wird auf einem kostenlosen Platz betrieben. Miete und Reinigung CHF 45'000 jährlich; eine Aufsichtsperson kostet CHF 45 pro Stunde (inkl. Sozialleistungen). Öffnung 09.00–17.00 Uhr an 360 Tagen im Jahr; die Aufsicht ist durchgehend anwesend. Jedes Kind bezahlt CHF 2 pro Stunde. Ordnen Sie die Formeln zu. Nicht alle Formeln werden benötigt.",
+    "fields": [
+      {
+        "label": "Nutzschwelle",
+        "options": [
+          "45'000 + (360 × 8 × 45) = 174'600",
+          "45'000",
+          "174'600 ÷ 2 = 87'300",
+          "2.00",
+          "360 × 8 × 2 × 35 = 201'600"
+        ],
+        "answer": "174'600 ÷ 2 = 87'300"
+      },
+      {
+        "label": "DB pro Stunde",
+        "options": [
+          "45'000 + (360 × 8 × 45) = 174'600",
+          "45'000",
+          "174'600 ÷ 2 = 87'300",
+          "2.00",
+          "360 × 8 × 2 × 35 = 201'600"
+        ],
+        "answer": "2.00"
+      },
+      {
+        "label": "Jahreskosten",
+        "options": [
+          "45'000 + (360 × 8 × 45) = 174'600",
+          "45'000",
+          "174'600 ÷ 2 = 87'300",
+          "2.00",
+          "360 × 8 × 2 × 35 = 201'600"
+        ],
+        "answer": "45'000 + (360 × 8 × 45) = 174'600"
+      }
+    ],
+    "ex": "360 × 8 = 2'880 Öffnungsstunden; Personalkosten 2'880 × 45 = 129'600; Fixkosten 45'000 + 129'600 = 174'600. DB pro Kinderstunde = 2 − 0 = 2. Nutzschwelle = 174'600 ÷ 2 = 87'300 Kinderstunden.",
+    "kind": "match"
+  },
+  {
+    "title": "Begriffe – Liquidität",
+    "pts": 4,
+    "body": "KickZone plant grössere Investitionen. Der Liquiditätsgrad 2 misst die kurzfristige Zahlungsfähigkeit und stellt flüssige Mittel und [1] ins Verhältnis zu kurzfristigen Verbindlichkeiten. Als Faustregel gilt rund [2]. Die Kennzahl gehört zur [3]. Bei deutlich zu tiefem Wert ist ein konsequentes Mahn- und [4]wesen eine mögliche Massnahme.",
+    "fields": [
+      {
+        "label": "Lücke 1",
+        "options": [
+          "Vorräte",
+          "Eigenkapital",
+          "Warenertrag",
+          "Forderungen",
+          "Anlagevermögen"
+        ],
+        "answer": "Forderungen"
+      },
+      {
+        "label": "Lücke 2",
+        "options": [
+          "200 %",
+          "100 %",
+          "80 %",
+          "60 %",
+          "150 %"
+        ],
+        "answer": "100 %"
+      },
+      {
+        "label": "Lücke 3",
+        "options": [
+          "Liquidität",
+          "Rentabilität",
+          "Verschuldung",
+          "Effizienz",
+          "Produktivität"
+        ],
+        "answer": "Liquidität"
+      },
+      {
+        "label": "Lücke 4",
+        "options": [
+          "Inventur",
+          "Inkasso",
+          "Leasing",
+          "Abschreibung",
+          "Investition"
+        ],
+        "answer": "Inkasso"
+      }
+    ],
+    "ex": "LG 2 = (flüssige Mittel + kurzfristige Forderungen) × 100 ÷ kurzfristiges FK. Richtwert 100 %. Vorräte erst bei LG 3. Inkasso beschleunigt Zahlungseingänge.",
+    "kind": "fields"
+  },
+  {
+    "title": "Führungskennzahlen",
+    "pts": 2,
+    "body": "KickZone investiert in neue Spielfelder und einen Shop. Energie- und Wartungskosten steigen. Markieren Sie alle zutreffenden Verknüpfungen von Kennzahl und Massnahme.",
+    "fields": [
+      {
+        "label": "Antworten",
+        "options": [
+          "Liquiditätsgrad 2 unter Ziel → Vorräte erhöhen und längere Kundenzahlungsfristen gewähren.",
+          "Verschuldungsgrad steigt nach Bankkredit → weitere kurzfristige Kredite aufnehmen, um den Kennwert zu verbessern.",
+          "Tiefer DB je Stunde in Randzeiten → Zeitpreise differenzieren, um Belegung und Gesamtdeckungsbeitrag zu erhöhen.",
+          "Bruttogewinnmarge im Shop sinkt → Einkaufskonditionen (Mengenrabatte, Skonto) verbessern und Schwund reduzieren."
+        ],
+        "answer": [
+          "Tiefer DB je Stunde in Randzeiten → Zeitpreise differenzieren, um Belegung und Gesamtdeckungsbeitrag zu erhöhen.",
+          "Bruttogewinnmarge im Shop sinkt → Einkaufskonditionen (Mengenrabatte, Skonto) verbessern und Schwund reduzieren."
+        ]
+      }
+    ],
+    "ex": "3 und 4: Preisdifferenzierung kann die Auslastung und den Gesamt-DB verbessern; tiefere Einstandskosten und weniger Schwund verbessern die Marge. 1 bindet Liquidität; 2 erhöht die Verschuldung.",
+    "kind": "multi"
+  },
+  {
+    "title": "Offerte III",
+    "pts": 2,
+    "body": "Stimmt die Definition? «Zu den Materialkosten zählen alle Kosten, die im Produktionsprozess durch betriebszweckbezogenen Verbrauch von Materialien und Energie entstehen.»",
+    "fields": [
+      {
+        "label": "Antwort",
+        "options": [
+          "Ja",
+          "Nein"
+        ],
+        "answer": "Ja"
+      }
+    ],
+    "ex": "Die Definition ist im weiteren Sinn richtig. Energie kann in der konkreten Zuschlagskalkulation auch den Fertigungsgemeinkosten zugeordnet sein.",
+    "kind": "single"
+  },
+  {
+    "title": "Erlöse berechnen",
+    "pts": 3,
+    "body": "Ein Tennis-Center vermietet 12 Hallenplätze für CHF 30 pro Platzstunde. Auslastung 73 %, Betriebszeit 16 Stunden täglich an 360 Tagen im Jahr. Berechnen Sie den Jahreserlös.",
+    "fields": [
+      {
+        "label": "Antwort",
+        "options": [
+          "CHF 1'430'090",
+          "CHF 1'813'728",
+          "CHF 1'513'728"
+        ],
+        "answer": "CHF 1'513'728"
+      }
+    ],
+    "ex": "12 × 16 × 360 = 69'120 mögliche Platzstunden; × 0.73 = 50'457.6 vermietete Stunden; × 30 = CHF 1'513'728.",
+    "kind": "single"
+  },
+  {
+    "title": "Bilanzanalyse",
+    "pts": 6,
+    "body": "Schlussbilanz 2 (CHF): Kasse 20'000; Bank 50'000; VLL 60'000; Passivdarlehen 140'000; FLL 10'000; Immobilien 200'000; Eigenkapital 200'000; Mobiliar 80'000; Fahrzeuge 40'000. Berechnen und beurteilen Sie die Kennzahlen. Das Passivdarlehen ist langfristig; Kontext: Freizeitbetrieb.",
+    "fields": [
+      {
+        "label": "Eigenfinanzierungsgrad – Resultat",
+        "options": [
+          "50.0 %",
+          "62.5 %",
+          "33.0 %",
+          "52 %"
+        ],
+        "answer": "50.0 %"
+      },
+      {
+        "label": "Eigenfinanzierungsgrad – Beurteilung",
+        "options": [
+          "Sehr gut, da > 60 %",
+          "Ok, gut",
+          "Wenig, könnte verbessert werden",
+          "Nicht ausreichend"
+        ],
+        "answer": "Ok, gut"
+      },
+      {
+        "label": "Liquiditätsgrad 3 – Resultat",
+        "options": [
+          "98.5 %",
+          "116.7 %",
+          "133.3 %",
+          "143.2 %"
+        ],
+        "answer": "133.3 %"
+      },
+      {
+        "label": "Liquiditätsgrad 3 – Beurteilung",
+        "options": [
+          "Unzureichend, < 100 %",
+          "Knapp, sollte ca. 150 % sein",
+          "Hervorragend",
+          "Zu hoch, sollte ca. 80 % sein"
+        ],
+        "answer": "Knapp, sollte ca. 150 % sein"
+      },
+      {
+        "label": "Anlageintensität – Resultat",
+        "options": [
+          "60.0 %",
+          "80.0 %",
+          "33.0 %",
+          "72.5 %"
+        ],
+        "answer": "80.0 %"
+      },
+      {
+        "label": "Anlageintensität – Beurteilung",
+        "options": [
+          "Zu hoch, könnte optimiert werden",
+          "Hohe Immobilisierung, für Freizeitpark aber normal",
+          "Normal, für Unternehmen mit hohem Anlagevermögen",
+          "Zu niedrig, mehr Investitionen erforderlich"
+        ],
+        "answer": "Hohe Immobilisierung, für Freizeitpark aber normal",
+        "also": [
+          "Normal, für Unternehmen mit hohem Anlagevermögen"
+        ]
+      },
+      {
+        "label": "Anlagedeckungsgrad 2 – Resultat",
+        "options": [
+          "93.8 %",
+          "106.3 %",
+          "86.7 %",
+          "91.2 %"
+        ],
+        "answer": "106.3 %"
+      },
+      {
+        "label": "Anlagedeckungsgrad 2 – Beurteilung",
+        "options": [
+          "Sehr gut, stabil und sicher",
+          "Ok, gut, goldene Bilanzregel eingehalten (> 100 %)",
+          "Zu niedrig, könnte überdacht werden",
+          "Schlecht, unter der goldenen Bilanzregel"
+        ],
+        "answer": "Ok, gut, goldene Bilanzregel eingehalten (> 100 %)"
+      }
+    ],
+    "ex": "UV = 80'000; AV = 320'000; KF = 60'000; LF = 140'000; EK = 200'000; Bilanzsumme = 400'000. EFG = 200'000 ÷ 400'000 × 100 = 50 %. LG 3 = 80'000 ÷ 60'000 × 100 = 133.3 %. Anlageintensität = 320'000 ÷ 400'000 × 100 = 80 %. ADG 2 = (200'000 + 140'000) ÷ 320'000 × 100 = 106.25 % ≈ 106.3 %. Richtwerte sind branchenabhängig; für die Anlageintensität wird auch die allgemeine alternative Beurteilung akzeptiert.",
+    "kind": "fields"
+  },
+  {
+    "title": "Jahreserfolg berechnen – Kinder-Areal",
+    "pts": 3,
+    "body": "Das Kinder-Areal mit Hüpfburg, Bällebad und Trampolin wird auf einem kostenlosen Platz betrieben. Miete und Reinigung CHF 45'000 jährlich; eine Aufsichtsperson kostet CHF 45 pro Stunde (inkl. Sozialleistungen). Öffnung 09.00–17.00 Uhr an 360 Tagen im Jahr; die Aufsicht ist durchgehend anwesend. Jedes Kind bezahlt CHF 2 pro Stunde. Es werden 35 zahlende Kinder pro Stunde erwartet. Ordnen Sie die Formeln zu.",
+    "fields": [
+      {
+        "label": "Einnahmen jährlich",
+        "options": [
+          "45'000 + (360 × 8 × 45) = 174'600",
+          "(20'000 + 45'000 + 10'000) × 6 = 450'000",
+          "40'000 × 100 ÷ 200'000 = 0.2",
+          "360 × 8 × 2 × 35 = 201'600",
+          "201'600 − 174'600 = 27'000"
+        ],
+        "answer": "360 × 8 × 2 × 35 = 201'600"
+      },
+      {
+        "label": "Jahreskosten",
+        "options": [
+          "45'000 + (360 × 8 × 45) = 174'600",
+          "(20'000 + 45'000 + 10'000) × 6 = 450'000",
+          "40'000 × 100 ÷ 200'000 = 0.2",
+          "360 × 8 × 2 × 35 = 201'600",
+          "201'600 − 174'600 = 27'000"
+        ],
+        "answer": "45'000 + (360 × 8 × 45) = 174'600"
+      },
+      {
+        "label": "Jahreserfolg",
+        "options": [
+          "45'000 + (360 × 8 × 45) = 174'600",
+          "(20'000 + 45'000 + 10'000) × 6 = 450'000",
+          "40'000 × 100 ÷ 200'000 = 0.2",
+          "360 × 8 × 2 × 35 = 201'600",
+          "201'600 − 174'600 = 27'000"
+        ],
+        "answer": "201'600 − 174'600 = 27'000"
+      }
+    ],
+    "ex": "2'880 Öffnungsstunden × 35 × 2 = 201'600. Kosten = 45'000 + 2'880 × 45 = 174'600. Jahresgewinn = 201'600 − 174'600 = 27'000.",
+    "kind": "match"
+  },
+  {
+    "title": "Vor- und Nachteile von Outsourcing",
+    "pts": 4,
+    "body": "Das Kinder-Areal wird von einem externen Anbieter auf eigene Rechnung betrieben; der Freizeitbetrieb erhält eine feste Vergütung. Wählen Sie zwei Vorteile und zwei Nachteile.",
+    "fields": [
+      {
+        "label": "Antworten",
+        "options": [
+          "Die Kontrolle über die Qualität bleibt vollständig in Ihrer Hand.",
+          "Die Qualität des Angebots liegt nicht mehr in Ihrer Hand, da der Anbieter alles selbst verwaltet.",
+          "Starke Veränderung des Jahreserfolgs, weil alle Kosten weiterhin vom Outsourcer getragen werden.",
+          "Sie haben mehr Kontrolle und Flexibilität bei der Verwaltung des Betriebs.",
+          "Das Risiko unvorhergesehener Kosten und unzureichenden Personals wird vom Anbieter übernommen.",
+          "Das Risiko eines schlechten Geschäftsverlaufs (weniger Kinder) fällt auf den Anbieter, was Ihre Belastung reduziert.",
+          "Kein zusätzlicher Gewinn, wenn das Geschäftsmodell sehr gut läuft.",
+          "Höherer Jahreserfolg, da das Risiko von Unfällen und anderen Problemen auf den Anbieter übertragen wird."
+        ],
+        "answer": [
+          "Die Qualität des Angebots liegt nicht mehr in Ihrer Hand, da der Anbieter alles selbst verwaltet.",
+          "Das Risiko unvorhergesehener Kosten und unzureichenden Personals wird vom Anbieter übernommen.",
+          "Das Risiko eines schlechten Geschäftsverlaufs (weniger Kinder) fällt auf den Anbieter, was Ihre Belastung reduziert.",
+          "Kein zusätzlicher Gewinn, wenn das Geschäftsmodell sehr gut läuft."
+        ]
+      }
+    ],
+    "ex": "2 und 7 sind Nachteile (weniger Qualitätskontrolle, kein zusätzlicher Gewinn); 5 und 6 sind Vorteile (Übernahme von Kosten-/Personal- und Auslastungsrisiken). Die tatsächliche Risikoverteilung hängt vom Vertrag ab; ein höherer Gewinn ist nicht garantiert.",
+    "kind": "multi"
+  },
+  {
+    "title": "Bilanz und Erfolgsrechnung II",
+    "pts": 3,
+    "body": "Beurteilen Sie jede Aussage als richtig oder falsch.",
+    "fields": [
+      {
+        "label": "Der EBIT zeigt den Gewinn nach Steuern.",
+        "options": [
+          "Richtig",
+          "Falsch"
+        ],
+        "answer": "Falsch"
+      },
+      {
+        "label": "Die beiden Seiten der Bilanz heissen Aufwand und Ertrag.",
+        "options": [
+          "Richtig",
+          "Falsch"
+        ],
+        "answer": "Falsch"
+      },
+      {
+        "label": "Die dreistufige Erfolgsrechnung weist in der 1. Stufe den Bruttogewinn aus.",
+        "options": [
+          "Richtig",
+          "Falsch"
+        ],
+        "answer": "Richtig"
+      },
+      {
+        "label": "Der Personalaufwand gehört in die Passiven.",
+        "options": [
+          "Richtig",
+          "Falsch"
+        ],
+        "answer": "Falsch"
+      },
+      {
+        "label": "Das Schema einer dreistufigen Erfolgsrechnung wird typischerweise für Handelsunternehmen verwendet.",
+        "options": [
+          "Richtig",
+          "Falsch"
+        ],
+        "answer": "Richtig"
+      },
+      {
+        "label": "Rückstellungen gehören in das Eigenkapital und Reserven in das Fremdkapital.",
+        "options": [
+          "Richtig",
+          "Falsch"
+        ],
+        "answer": "Falsch"
+      }
+    ],
+    "ex": "1: EBIT = Gewinn vor Zinsen und Steuern. 2: Bilanz = Aktiven/Passiven. 3: Bruttogewinn = Warenertrag − Warenaufwand. 4: Personalaufwand = ER. 5: typisch im Handel. 6: Rückstellungen = FK; offene Reserven = EK.",
+    "kind": "fields"
+  },
+  {
+    "title": "Cashflow berechnen",
+    "pts": 2,
+    "body": "Jährliche Erlöse CHF 190'000; jährliche Betriebskosten CHF 80'000; Jahresgewinn CHF 80'000; kalkulatorische Zinsen CHF 24'000; Abschreibungen CHF 6'000. Wählen Sie alle korrekten Berechnungen. Diese Aufgabe ist unabhängig von den übrigen Investitionsaufgaben.",
+    "fields": [
+      {
+        "label": "Antworten",
+        "options": [
+          "80'000 + 24'000 = CHF 104'000 (indirekt)",
+          "190'000 − 80'000 = CHF 110'000 (direkt)",
+          "190'000 − 80'000 − 6'000 = CHF 104'000 (direkt)",
+          "80'000 + 24'000 + 6'000 = CHF 110'000 (indirekt)"
+        ],
+        "answer": [
+          "190'000 − 80'000 = CHF 110'000 (direkt)",
+          "80'000 + 24'000 + 6'000 = CHF 110'000 (indirekt)"
+        ]
+      }
+    ],
+    "ex": "Direkt = 190'000 − 80'000 = 110'000. Indirekt = 80'000 + 24'000 + 6'000 = 110'000. Abschreibungen und kalkulatorische Zinsen sind hier nicht zahlungswirksam.",
+    "kind": "multi"
+  },
+  {
+    "title": "Budget, Forecast und Kontrolle",
+    "pts": 4,
+    "body": "Ordnen Sie die Aussagen zur Budgetierung und zum Controlling bei KickZone den passenden Begriffen zu.",
+    "fields": [
+      {
+        "label": "Rollierende Aktualisierung der Jahresprognose auf Basis aktueller Buchungs- und Auslastungszahlen.",
+        "options": [
+          "Soll-Ist-Vergleich",
+          "Forecast",
+          "Abweichungsanalyse",
+          "Liquiditätsbudget",
+          "Trendrechnung"
+        ],
+        "answer": "Forecast"
+      },
+      {
+        "label": "Gegenüberstellung geplanter und tatsächlicher Energieaufwendungen für LED-Beleuchtung und Lüftung.",
+        "options": [
+          "Soll-Ist-Vergleich",
+          "Forecast",
+          "Abweichungsanalyse",
+          "Liquiditätsbudget",
+          "Trendrechnung"
+        ],
+        "answer": "Soll-Ist-Vergleich"
+      },
+      {
+        "label": "Analyse, ob Mehrkosten beim Wareneinsatz mengen- oder preisbedingt sind.",
+        "options": [
+          "Soll-Ist-Vergleich",
+          "Forecast",
+          "Abweichungsanalyse",
+          "Liquiditätsbudget",
+          "Trendrechnung"
+        ],
+        "answer": "Abweichungsanalyse"
+      },
+      {
+        "label": "Planung der Ein- und Auszahlungen inkl. Kredit-/Leasingraten, Löhnen und Wareneinkäufen.",
+        "options": [
+          "Soll-Ist-Vergleich",
+          "Forecast",
+          "Abweichungsanalyse",
+          "Liquiditätsbudget",
+          "Trendrechnung"
+        ],
+        "answer": "Liquiditätsbudget"
+      }
+    ],
+    "ex": "Forecast = aktualisierte Erwartung; Soll-Ist-Vergleich = Höhe der Abweichung; Abweichungsanalyse = Ursache; Liquiditätsbudget = Planung der Zahlungsströme.",
+    "kind": "fields"
+  },
+  {
+    "title": "Nutzschwelle – Definition",
+    "pts": 1,
+    "body": "Die mengenmässige Nutzschwelle ist genau dort erreicht, wo die Summe der Deckungsbeiträge aller verkauften Einheiten die gesamten Fixkosten deckt. Oberhalb dieser Menge wird bei positivem Stück-DB und unveränderten Fixkosten ein Gewinn erzielt. Ist die Aussage korrekt?",
+    "fields": [
+      {
+        "label": "Antwort",
+        "options": [
+          "Ja",
+          "Nein"
+        ],
+        "answer": "Ja"
+      }
+    ],
+    "ex": "An der Nutzschwelle ist der Gewinn genau null. Erst oberhalb entsteht ein Gewinn. Mengenmässige Nutzschwelle = Fixkosten ÷ Stück-DB.",
+    "kind": "single"
+  },
+  {
+    "title": "Rentabilität berechnen",
+    "pts": 2,
+    "body": "Jahresgewinn CHF 13'000; kalkulatorische Zinsen CHF 25'000; durchschnittlicher Kapitaleinsatz CHF 240'000. Berechnen Sie die Rendite.",
+    "fields": [
+      {
+        "label": "Antwort",
+        "options": [
+          "13.3 %",
+          "15.8 %",
+          "14.5 %",
+          "12.5 %"
+        ],
+        "answer": "15.8 %"
+      }
+    ],
+    "ex": "(13'000 + 25'000) × 100 ÷ 240'000 = 15.833… % ≈ 15.8 %. Kalkulatorische Zinsen addieren; Abschreibungen nicht hinzurechnen.",
+    "kind": "single"
+  },
+  {
+    "title": "Fertigungsgemeinkostenzuschlagssatz",
+    "pts": 1,
+    "body": "Einzelmaterial CHF 6'000'000; Einzellöhne CHF 2'000'000; Materialgemeinkosten CHF 1'500'000; Fertigungsgemeinkosten CHF 3'000'000; Verwaltungs- und Vertriebsgemeinkosten CHF 2'500'000. Berechnen Sie den Zuschlagssatz (Basis Einzellöhne).",
+    "fields": [
+      {
+        "label": "Antwort",
+        "options": [
+          "180 %",
+          "120 %",
+          "150 %",
+          "100 %"
+        ],
+        "answer": "150 %"
+      }
+    ],
+    "ex": "FGK × 100 ÷ Einzellöhne = 3'000'000 × 100 ÷ 2'000'000 = 150 %.",
+    "kind": "single"
+  },
+  {
+    "title": "Divisionskalkulation mit Äquivalenzziffern",
+    "pts": 7,
+    "body": "Ein Getränkestand stellt 8'000 Literflaschen her: 50 % Protein-Shakes (4'000), 25 % Elektrolyt-Getränke (2'000), 25 % Wasser (2'000). Wasser ist am günstigsten. Elektrolyt kostet doppelt so viel wie Wasser; Protein kostet 50 % mehr als Elektrolyt. Gesamte Herstellkosten CHF 54'000. Füllen Sie die Tabelle aus (Zahlenformat z. B. 3200.00).",
+    "fields": [
+      {
+        "label": "Wasser – Äquivalenzziffer",
+        "options": [
+          "1.0",
+          "2.0",
+          "3.0",
+          "4.0",
+          "5.0",
+          "6.0"
+        ],
+        "answer": "1.0"
+      },
+      {
+        "label": "Wasser – Recheneinheiten",
+        "answer": 2000,
+        "options": []
+      },
+      {
+        "label": "Wasser – Kosten total",
+        "answer": 6000,
+        "options": []
+      },
+      {
+        "label": "Wasser – Kosten je Getränk",
+        "answer": 3,
+        "options": []
+      },
+      {
+        "label": "Elektrolyt-Getränk – Äquivalenzziffer",
+        "options": [
+          "1.0",
+          "2.0",
+          "3.0",
+          "4.0",
+          "5.0",
+          "6.0"
+        ],
+        "answer": "2.0"
+      },
+      {
+        "label": "Elektrolyt-Getränk – Recheneinheiten",
+        "answer": 4000,
+        "options": []
+      },
+      {
+        "label": "Elektrolyt-Getränk – Kosten total",
+        "answer": 12000,
+        "options": []
+      },
+      {
+        "label": "Elektrolyt-Getränk – Kosten je Getränk",
+        "answer": 6,
+        "options": []
+      },
+      {
+        "label": "Protein-Shake – Äquivalenzziffer",
+        "options": [
+          "1.0",
+          "2.0",
+          "3.0",
+          "4.0",
+          "5.0",
+          "6.0"
+        ],
+        "answer": "3.0"
+      },
+      {
+        "label": "Protein-Shake – Recheneinheiten",
+        "answer": 12000,
+        "options": []
+      },
+      {
+        "label": "Protein-Shake – Kosten total",
+        "answer": 36000,
+        "options": []
+      },
+      {
+        "label": "Protein-Shake – Kosten je Getränk",
+        "answer": 9,
+        "options": []
+      },
+      {
+        "label": "Total produzierte Menge",
+        "answer": 8000,
+        "options": []
+      },
+      {
+        "label": "Total Recheneinheiten",
+        "answer": 18000,
+        "options": []
+      },
+      {
+        "label": "Total Kosten",
+        "answer": 54000,
+        "options": []
+      }
+    ],
+    "ex": "Äquivalenzziffern: 1, 2, 3 (2 × 1.5 = 3). Recheneinheiten: 2'000 × 1 = 2'000; 2'000 × 2 = 4'000; 4'000 × 3 = 12'000; total 18'000. Kosten je RE = 54'000 ÷ 18'000 = 3. Sortenkosten: 6'000 / 12'000 / 36'000; Stückkosten: 3 / 6 / 9. Totalmenge 8'000; Totalkosten 54'000.",
+    "kind": "equiv"
+  },
+  {
+    "title": "Angebot Outsourcing",
+    "pts": 4,
+    "body": "Das Kinder-Areal bringt einen geschätzten Jahreserfolg von CHF 27'000. Ein lokaler Anbieter bietet CHF 35'000 für denselben Zeitraum und übernimmt sämtliche Einnahmen sowie anfallende Material- und Personalkosten. Welche Aussage trifft zu?",
+    "fields": [
+      {
+        "label": "Antwort",
+        "options": [
+          "Nicht vorteilhaft, da CHF 27'000 über CHF 35'000 liegen.",
+          "Ablehnen, da CHF 35'000 weniger als der potenzielle Gewinn ist.",
+          "Annehmen, da der Anbieter mehr als den geschätzten Jahreserfolg von CHF 27'000 bezahlt.",
+          "Nicht annehmen, weil der Anbieter nur Einnahmen, nicht aber Material- und Personalkosten übernimmt."
+        ],
+        "answer": "Annehmen, da der Anbieter mehr als den geschätzten Jahreserfolg von CHF 27'000 bezahlt."
+      }
+    ],
+    "ex": "35'000 − 27'000 = CHF 8'000 mehr Erfolg bei Outsourcing, sofern keine weiteren Kosten beim Freizeitbetrieb verbleiben. Das Auslastungsrisiko wird übertragen; mögliche Mehrgewinne entfallen.",
+    "kind": "single"
+  },
+  {
+    "title": "Statische vs. dynamische Verfahren",
+    "pts": 4,
+    "body": "Ordnen Sie die Berechnungen zu. Nicht alle Berechnungen gehören zur Investitionsrechnung.",
+    "fields": [
+      {
+        "label": "Amortisationsdauer: Investition 240'000; Rückfluss 60'000 jährlich → 4 Jahre",
+        "options": [
+          "Statisch",
+          "Dynamisch",
+          "Keine Zuordnung"
+        ],
+        "answer": "Statisch"
+      },
+      {
+        "label": "Kapitalwert: i = 6 %; Anschaffung 300'000; 5 Jahre CF à 70'000; Restwert 20'000 (Diskontierung)",
+        "options": [
+          "Statisch",
+          "Dynamisch",
+          "Keine Zuordnung"
+        ],
+        "answer": "Dynamisch"
+      },
+      {
+        "label": "Deckungsbeitrag pro Platzstunde: Hauptzeit 180, Randzeit 60",
+        "options": [
+          "Statisch",
+          "Dynamisch",
+          "Keine Zuordnung"
+        ],
+        "answer": "Keine Zuordnung"
+      },
+      {
+        "label": "Kostenvergleich: Durchschnittskosten pro Jahr Spielfeld A 85'000, B 92'000",
+        "options": [
+          "Statisch",
+          "Dynamisch",
+          "Keine Zuordnung"
+        ],
+        "answer": "Statisch"
+      }
+    ],
+    "ex": "Statische Verfahren ohne Abzinsung: einfache Amortisation, Kostenvergleich, Gewinnvergleich, Rentabilität. Dynamische Verfahren mit Abzinsung: Kapitalwert, Annuität, interner Zinsfuss, dynamische Amortisation. DB gehört zur Teilkostenrechnung.",
+    "kind": "fields"
+  },
+  {
+    "title": "Offerte",
+    "pts": 2,
+    "body": "Stimmt die Aussage? «Der Reingewinnzuschlag wird auf die Selbstkosten aufgerechnet.»",
+    "fields": [
+      {
+        "label": "Antwort",
+        "options": [
+          "Ja",
+          "Nein"
+        ],
+        "answer": "Ja"
+      }
+    ],
+    "ex": "Selbstkosten + Reingewinn = Nettoerlös. Reingewinnzuschlag = Reingewinn × 100 ÷ Selbstkosten; Reingewinnmarge = Reingewinn × 100 ÷ Nettoerlös.",
+    "kind": "single"
+  },
+  {
+    "title": "Materialgemeinkostenzuschlagssatz",
+    "pts": 1,
+    "body": "Einzelmaterial CHF 6'000'000; Einzellöhne CHF 2'000'000; Materialgemeinkosten CHF 1'500'000; Fertigungsgemeinkosten CHF 3'000'000; Verwaltungs- und Vertriebsgemeinkosten CHF 2'500'000. Berechnen Sie den Zuschlagssatz (Basis Einzelmaterial).",
+    "fields": [
+      {
+        "label": "Antwort",
+        "options": [
+          "28 %",
+          "25 %",
+          "20 %",
+          "30 %"
+        ],
+        "answer": "25 %"
+      }
+    ],
+    "ex": "MGK × 100 ÷ Einzelmaterial = 1'500'000 × 100 ÷ 6'000'000 = 25 %.",
+    "kind": "single"
+  },
+  {
+    "title": "Jahreserfolg berechnen – Wasser-Rutschbahn",
+    "pts": 3,
+    "body": "Anschaffung Rutschbahn CHF 200'000; Dach CHF 250'000; Transport CHF 30'000; jährliche Betriebskosten CHF 80'000; Nutzungsdauer 6 Jahre; jährliche Erlöse CHF 190'000; Kapitalverzinsung 10 %; Liquidationserlös CHF 0. Ermitteln Sie den jährlichen Gewinn. Runden Sie auf eine Kommastelle. In der Vorlage ist der Gewinn von CHF 6'000 bereits eingetragen.",
+    "fields": [
+      {
+        "label": "Jährliche Erlöse",
+        "options": [
+          "−18000.00",
+          "0.00",
+          "24000.00",
+          "48000.00",
+          "80000.00",
+          "190000.00"
+        ],
+        "answer": "190000.00"
+      },
+      {
+        "label": "Abzug von CHF 80'000",
+        "options": [
+          "Anschaffungskosten Rutschbahn",
+          "Baukosten Dach",
+          "Jährliche Betriebskosten",
+          "Jährliche Erlöse",
+          "Kapitalverzinsung",
+          "Liquidationserlös",
+          "Mehrwertsteuer",
+          "Nutzungsdauer",
+          "Transportkosten Rutschbahn"
+        ],
+        "answer": "Jährliche Betriebskosten"
+      },
+      {
+        "label": "Jährliche Abschreibungen",
+        "options": [
+          "−18000.00",
+          "0.00",
+          "24000.00",
+          "48000.00",
+          "80000.00",
+          "190000.00"
+        ],
+        "answer": "80000.00"
+      },
+      {
+        "label": "Jährliche Zinsen",
+        "options": [
+          "−18000.00",
+          "0.00",
+          "24000.00",
+          "48000.00",
+          "80000.00",
+          "190000.00"
+        ],
+        "answer": "24000.00"
+      }
+    ],
+    "ex": "Kapitaleinsatz = 200'000 + 250'000 + 30'000 = 480'000. Abschreibungen = (480'000 − 0) ÷ 6 = 80'000. Ø Kapitaleinsatz = (480'000 + 0) ÷ 2 = 240'000. Kalk. Zinsen = 240'000 × 10 % = 24'000. Gewinn = 190'000 − 80'000 − 80'000 − 24'000 = 6'000.",
+    "kind": "fields"
+  },
+  {
+    "title": "Erfolgsanalyse",
+    "pts": 2,
+    "body": "Total Erträge CHF 1'200'000 (hier als Nettoerlös verwendet); Total Aufwendungen CHF 1'160'000; EBIT CHF 80'000; Eigenkapital CHF 400'000. Berechnen und beurteilen Sie Eigenkapitalrentabilität und EBIT-Marge.",
+    "fields": [
+      {
+        "label": "Eigenkapitalrentabilität – Resultat",
+        "options": [
+          "10.0 %",
+          "18.5 %",
+          "20.0 %",
+          "50.0 %"
+        ],
+        "answer": "10.0 %"
+      },
+      {
+        "label": "Eigenkapitalrentabilität – Beurteilung",
+        "options": [
+          "Sehr gut (mindestens 8–10 %)",
+          "Zu niedrig"
+        ],
+        "answer": "Sehr gut (mindestens 8–10 %)"
+      },
+      {
+        "label": "EBIT-Marge – Resultat",
+        "options": [
+          "5.2 %",
+          "6.7 %",
+          "7.5 %",
+          "5.5 %"
+        ],
+        "answer": "6.7 %"
+      },
+      {
+        "label": "EBIT-Marge – Beurteilung",
+        "options": [
+          "Sehr gut (mindestens 8–10 %)",
+          "Ok, branchenabhängig",
+          "Zu niedrig"
+        ],
+        "answer": "Ok, branchenabhängig"
+      }
+    ],
+    "ex": "Gewinn = 1'200'000 − 1'160'000 = 40'000. ROE = 40'000 × 100 ÷ 400'000 = 10 %. EBIT-Marge = 80'000 × 100 ÷ 1'200'000 = 6.7 %. Beurteilung gemäss Antwortoptionen; Richtwerte variieren je Branche. Bei zwei EK-Stichtagen wird üblicherweise der Durchschnitt verwendet.",
+    "kind": "fields"
+  },
+  {
+    "title": "Kostenrechnung",
+    "pts": 5,
+    "body": "KickZone vermietet Spielfelder stundenweise. Kosten, die direkt einem Kostenträger zugeordnet werden, heissen [1]. Auslastungsunabhängige Kosten sind [2]. Verkaufspreis minus variable Kosten pro Einheit ist der [3]. Die Absatzmenge ohne Gewinn oder Verlust heisst [4]. Für kurzfristige Entscheidungen nutzt man häufig die [5].",
+    "fields": [
+      {
+        "label": "Lücke 1",
+        "options": [
+          "Gemeinkosten",
+          "Einzelkosten",
+          "Fixkosten",
+          "Variable Kosten",
+          "Selbstkosten"
+        ],
+        "answer": "Einzelkosten"
+      },
+      {
+        "label": "Lücke 2",
+        "options": [
+          "Einzelkosten",
+          "Gemeinkosten",
+          "Fixkosten",
+          "Variable Kosten",
+          "Selbstkosten"
+        ],
+        "answer": "Fixkosten"
+      },
+      {
+        "label": "Lücke 3",
+        "options": [
+          "Deckungsbeitrag",
+          "Bruttogewinn",
+          "Einstandspreis",
+          "Selbstkosten",
+          "Nettoerlös"
+        ],
+        "answer": "Deckungsbeitrag"
+      },
+      {
+        "label": "Lücke 4",
+        "options": [
+          "Liquiditätsgrad",
+          "Kostenstelle",
+          "Umsatzmaximum",
+          "Sicherheitsmarge",
+          "Nutzschwelle"
+        ],
+        "answer": "Nutzschwelle"
+      },
+      {
+        "label": "Lücke 5",
+        "options": [
+          "Vollkostenrechnung",
+          "Investitionsrechnung",
+          "Plankostenrechnung",
+          "Teilkostenrechnung",
+          "Prozesskostenrechnung"
+        ],
+        "answer": "Teilkostenrechnung"
+      }
+    ],
+    "ex": "Einzel-/Gemeinkosten beschreiben die Zuordenbarkeit; fixe/variable Kosten das Verhalten bei Beschäftigungsänderungen. DB = Preis − variable Kosten. Nutzschwelle = Fixkosten ÷ Stück-DB. Teilkostenrechnung unterstützt kurzfristige Entscheidungen.",
+    "kind": "fields"
+  },
+  {
+    "title": "Einkaufskalkulation",
+    "pts": 6,
+    "body": "Einkauf von 2'000 Tennisbällen zu CHF 1.20 Bruttokreditankaufspreis pro Ball. Transport CHF 100 für die Lieferung. Rabatt 10 % ab 1'000 Stück, zusätzlich 2 % Skonto bei Zahlung innert 10 Tagen. Berechnen Sie den Einstandspreis je Ball; runden Sie alle Resultate auf ganze Rappen.",
+    "fields": [
+      {
+        "label": "Bezeichnung zu CHF 2'400.00",
+        "options": [
+          "Bruttokreditankaufspreis",
+          "Bezugskosten",
+          "Einstandspreis einer Einheit",
+          "Mehrwertsteuer",
+          "Rabatt",
+          "Reingewinnzuschlag",
+          "Skonto"
+        ],
+        "answer": "Bruttokreditankaufspreis"
+      },
+      {
+        "label": "Erster Abzug – Begriff",
+        "options": [
+          "Bruttokreditankaufspreis",
+          "Bezugskosten",
+          "Einstandspreis einer Einheit",
+          "Mehrwertsteuer",
+          "Rabatt",
+          "Reingewinnzuschlag",
+          "Skonto"
+        ],
+        "answer": "Rabatt"
+      },
+      {
+        "label": "Erster Abzug – CHF",
+        "options": [
+          "200.00",
+          "210.00",
+          "220.00",
+          "230.00",
+          "240.00",
+          "250.00"
+        ],
+        "answer": "240.00"
+      },
+      {
+        "label": "Nettokreditankaufspreis – CHF",
+        "options": [
+          "2150.00",
+          "2160.00",
+          "2170.00",
+          "2180.00",
+          "2190.00",
+          "2200.00"
+        ],
+        "answer": "2160.00"
+      },
+      {
+        "label": "Zweiter Abzug – Begriff",
+        "options": [
+          "Bruttokreditankaufspreis",
+          "Bezugskosten",
+          "Einstandspreis einer Einheit",
+          "Mehrwertsteuer",
+          "Rabatt",
+          "Reingewinnzuschlag",
+          "Skonto"
+        ],
+        "answer": "Skonto"
+      },
+      {
+        "label": "Zweiter Abzug – CHF",
+        "options": [
+          "33.20",
+          "43.20",
+          "53.20",
+          "63.20",
+          "73.20",
+          "83.20"
+        ],
+        "answer": "43.20"
+      },
+      {
+        "label": "Zuschlag nach Nettobarankaufspreis CHF 2'116.80 – Begriff",
+        "options": [
+          "Bruttokreditankaufspreis",
+          "Bezugskosten",
+          "Einstandspreis einer Einheit",
+          "Mehrwertsteuer",
+          "Rabatt",
+          "Reingewinnzuschlag",
+          "Skonto"
+        ],
+        "answer": "Bezugskosten"
+      },
+      {
+        "label": "Zuschlag – CHF",
+        "options": [
+          "100.00",
+          "200.00",
+          "300.00",
+          "400.00",
+          "500.00",
+          "600.00"
+        ],
+        "answer": "100.00"
+      },
+      {
+        "label": "Einstandspreis total – CHF",
+        "options": [
+          "2216.80",
+          "2316.80",
+          "2416.80",
+          "2516.80",
+          "2616.80",
+          "2716.80"
+        ],
+        "answer": "2216.80"
+      },
+      {
+        "label": "Letzte Zeile – Begriff",
+        "options": [
+          "Bruttokreditankaufspreis",
+          "Bezugskosten",
+          "Einstandspreis einer Einheit",
+          "Mehrwertsteuer",
+          "Rabatt",
+          "Reingewinnzuschlag",
+          "Skonto"
+        ],
+        "answer": "Einstandspreis einer Einheit"
+      },
+      {
+        "label": "Einstandspreis je Ball – CHF",
+        "options": [
+          "0.90",
+          "1.00",
+          "1.09",
+          "1.11",
+          "1.15",
+          "1.50"
+        ],
+        "answer": "1.11"
+      }
+    ],
+    "ex": "2'000 × 1.20 = 2'400 BKAP. Rabatt = 2'400 × 10 % = 240; NKAP = 2'160. Skonto = 2'160 × 2 % = 43.20; NBAP = 2'116.80. + Bezugskosten 100 = EP 2'216.80; ÷ 2'000 = 1.1084 ≈ CHF 1.11. Rabatt- und Skontobasis sind verschieden.",
+    "kind": "fields"
+  },
+  {
+    "title": "Deckungsbeitrag berechnen",
+    "pts": 3,
+    "body": "Tennis-Center: variable Kosten CHF 14 pro vermietete Stunde; Auslastung 73 %; 16 Stunden täglich; 12 Hallenplätze; 360 Tage; Jahreserlös CHF 1'513'728.00. Berechnen Sie den Gesamtdeckungsbeitrag.",
+    "fields": [
+      {
+        "label": "Antwort",
+        "options": [
+          "CHF 706'406.40",
+          "CHF 250'040.45",
+          "CHF 807'321.60"
+        ],
+        "answer": "CHF 807'321.60"
+      }
+    ],
+    "ex": "12 × 16 × 360 × 0.73 = 50'457.6 vermietete Stunden. Variable Kosten = 50'457.6 × 14 = 706'406.40. DB = 1'513'728 − 706'406.40 = 807'321.60.",
+    "kind": "single"
+  },
+  {
+    "title": "Verkaufskalkulation",
+    "pts": 5,
+    "body": "Der Nettoerlös eines Badminton-Shuttles muss CHF 2.70 betragen. Kunden kaufen mindestens zwei Stück. Barzahlungsrabatt 10 %, Mengenrabatt 20 %, MWST 8.1 %. Berechnen Sie den Bruttokreditverkaufspreis inkl. MWST pro Stück. Runden Sie jedes Resultat auf ganze Rappen.",
+    "fields": [
+      {
+        "label": "Erster Zuschlag – Begriff",
+        "options": [
+          "Barzahlungsrabatt / Skonto",
+          "Bezugskosten",
+          "Bruttokreditankaufspreis",
+          "Bruttokreditverkaufspreis exkl. MWST",
+          "Mehrwertsteuer",
+          "Mengenrabatt",
+          "Reingewinnzuschlag"
+        ],
+        "answer": "Barzahlungsrabatt / Skonto"
+      },
+      {
+        "label": "Erster Zuschlag – CHF",
+        "options": [
+          "0.10",
+          "0.20",
+          "0.30",
+          "0.40",
+          "0.50",
+          "0.60"
+        ],
+        "answer": "0.30"
+      },
+      {
+        "label": "Nettokreditverkaufspreis – CHF",
+        "options": [
+          "2.80",
+          "2.90",
+          "3.00",
+          "3.10",
+          "3.20",
+          "3.30"
+        ],
+        "answer": "3.00"
+      },
+      {
+        "label": "Zweiter Zuschlag – Begriff",
+        "options": [
+          "Barzahlungsrabatt / Skonto",
+          "Bezugskosten",
+          "Bruttokreditankaufspreis",
+          "Bruttokreditverkaufspreis exkl. MWST",
+          "Mehrwertsteuer",
+          "Mengenrabatt",
+          "Reingewinnzuschlag"
+        ],
+        "answer": "Mengenrabatt"
+      },
+      {
+        "label": "Zweiter Zuschlag – CHF",
+        "options": [
+          "0.25",
+          "0.50",
+          "0.75",
+          "1.00",
+          "1.25",
+          "1.50"
+        ],
+        "answer": "0.75"
+      },
+      {
+        "label": "Begriff zu CHF 3.75",
+        "options": [
+          "Barzahlungsrabatt / Skonto",
+          "Bezugskosten",
+          "Bruttokreditankaufspreis",
+          "Bruttokreditverkaufspreis exkl. MWST",
+          "Mehrwertsteuer",
+          "Mengenrabatt",
+          "Reingewinnzuschlag"
+        ],
+        "answer": "Bruttokreditverkaufspreis exkl. MWST"
+      },
+      {
+        "label": "Dritter Zuschlag – Begriff",
+        "options": [
+          "Barzahlungsrabatt / Skonto",
+          "Bezugskosten",
+          "Bruttokreditankaufspreis",
+          "Bruttokreditverkaufspreis exkl. MWST",
+          "Mehrwertsteuer",
+          "Mengenrabatt",
+          "Reingewinnzuschlag"
+        ],
+        "answer": "Mehrwertsteuer"
+      },
+      {
+        "label": "Dritter Zuschlag – CHF",
+        "options": [
+          "0.10",
+          "0.20",
+          "0.30",
+          "0.40",
+          "0.50",
+          "0.60"
+        ],
+        "answer": "0.30"
+      },
+      {
+        "label": "Bruttokreditverkaufspreis inkl. MWST – CHF",
+        "options": [
+          "3.85",
+          "3.95",
+          "4.05",
+          "4.15",
+          "4.25",
+          "4.35"
+        ],
+        "answer": "4.05"
+      }
+    ],
+    "ex": "Nettoerlös 2.70 = 90 %. 2.70 ÷ 0.90 = 3.00; Skonto = 0.30. 3.00 ÷ 0.80 = 3.75; Mengenrabatt = 0.75. MWST = 3.75 × 0.081 = 0.30375 ≈ 0.30. Endpreis = 4.05. Die Vorlage bezeichnet den Nettokreditverkaufspreis fälschlich als Selbstkosten; hier korrigiert.",
+    "kind": "fields"
+  },
+  {
+    "title": "Jahreserfolg berechnen – Tennis-Center",
+    "pts": 1,
+    "body": "Jährliche Fixkosten CHF 750'000; Deckungsbeitrag CHF 777'342.20 (für diese Aufgabe vorgegeben, unabhängig von Aufgabe 30). Berechnen Sie den Jahreserfolg.",
+    "fields": [
+      {
+        "label": "Antwort",
+        "options": [
+          "CHF 45'030.20",
+          "CHF 27'342.20",
+          "CHF 32'345.20"
+        ],
+        "answer": "CHF 27'342.20"
+      }
+    ],
+    "ex": "Jahreserfolg = DB − Fixkosten = 777'342.20 − 750'000 = CHF 27'342.20 Gewinn.",
+    "kind": "single"
+  }
+];const KEY='hwd-vsh-rw-simulation-98-v1';let S={answers:{},index:0,submitted:false};
+try{const stored=JSON.parse(localStorage.getItem(KEY));if(stored&&stored.answers&&Number.isInteger(stored.index)&&stored.index>=0&&stored.index<Q.length)S=stored}catch(e){}
+const $=id=>document.getElementById(id);const esc=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const get=(i,j)=>S.answers[i+':'+j];function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function set(i,j,v){S.answers[i+':'+j]=v;save();nav()}
+function complete(i){return Q[i].fields.every((f,j)=>{const v=get(i,j);return Array.isArray(v)?v.length>0:v!==undefined&&String(v).trim()!==''})}
+function nav(){let count=Q.filter((q,i)=>complete(i)).length;$('progressText').textContent=count+' von '+Q.length+' Aufgaben vollständig';$('progressBar').style.width=(count/Q.length*100)+'%';$('nav').innerHTML=Q.map((q,i)=>`<button class="${complete(i)?'done ':''}${!S.submitted&&i===S.index?'current':''}" data-go="${i}" title="${esc(q.title)}" ${S.submitted?'disabled':''}>${i+1}</button>`).join('');$('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>go(+b.dataset.go));$('finish').disabled=S.submitted}
+function go(i){if(i<0||i>=Q.length)return;S.index=i;save();render();window.scrollTo({top:0,behavior:'instant'})}
+function input(q,i,j,compact=false){let f=q.fields[j],v=get(i,j)??'',label=esc(f.label),id='f'+j;let ctrl=f.options.length?`<select id="${id}" data-field="${j}" aria-label="${label}"><option value="">Auswählen …</option>${f.options.map(o=>`<option ${v===o?'selected':''} value="${esc(o)}">${esc(o)}</option>`).join('')}</select>`:`<input id="${id}" type="text" inputmode="decimal" data-field="${j}" aria-label="${label}" value="${esc(v)}" placeholder="0.00" autocomplete="off">`;return compact?ctrl:`<div class="field"><label for="${id}">${label}</label>${ctrl}</div>`}
+function render(){nav();if(S.submitted){results();return}let i=S.index,q=Q[i],h=`<p class="meta">Aufgabe ${i+1} von ${Q.length} · ${q.pts} P.</p><h2>${esc(q.title)}</h2><p>${esc(q.body)}</p>`;
+if(q.kind==='single'||q.kind==='multi'){let v=get(i,0),multi=q.kind==='multi';h+=q.fields[0].options.map((o,j)=>`<label class="choice"><input name="choice" type="${multi?'checkbox':'radio'}" value="${j}" ${(multi?(v||[]).includes(o):v===o)?'checked':''}><span>${String.fromCharCode(65+j)}. ${esc(o)}</span></label>`).join('');}
+else if(q.kind==='equiv'){h+='<div class="scrolltable"><table><thead><tr><th>Sorte</th><th>Menge</th><th>Äquivalenzziffer</th><th>Recheneinheiten</th><th>Kosten total CHF</th><th>CHF/Flasche</th></tr></thead><tbody>';['Wasser','Elektrolyt','Protein-Shake'].forEach((name,k)=>{h+='<tr><td>'+name+'</td><td>'+[2000,2000,4000][k]+'</td>'+[0,1,2,3].map(x=>'<td>'+input(q,i,k*4+x,true)+'</td>').join('')+'</tr>'});h+='<tr><th>Total</th><td>'+input(q,i,12,true)+'</td><td>–</td><td>'+input(q,i,13,true)+'</td><td>'+input(q,i,14,true)+'</td><td>–</td></tr></tbody></table></div>'}
+else{if(q.kind==='match'||i===22){let opts=[...new Set(q.fields.flatMap(f=>f.options))];h+='<p class="note">Zuordnen per Drag & Drop: Ziehen Sie einen Begriff auf die passende Auswahl. Alternativ verwenden Sie die Auswahlfelder.</p><div class="bank">'+opts.map(o=>`<span class="chip" draggable="true" data-drag="${esc(o)}">${esc(o)}</span>`).join('')+'</div>'}h+=q.fields.map((f,j)=>input(q,i,j)).join('')}
+h+=`<div class="actions"><button id="prev" ${i===0?'disabled':''}>← Zurück</button><button id="clear">Antworten dieser Aufgabe löschen</button><button id="next" class="primary">${i===Q.length-1?'Auswerten':'Weiter →'}</button></div>`;$('panel').innerHTML=h;
+$('panel').querySelectorAll('input[name=choice]').forEach(el=>el.onchange=()=>{const vals=[...$('panel').querySelectorAll('input[name=choice]:checked')].map(x=>q.fields[0].options[+x.value]);set(i,0,q.kind==='multi'?vals:vals[0]||'')});$('panel').querySelectorAll('[data-field]').forEach(el=>{el.addEventListener(el.tagName==='INPUT'?'input':'change',()=>set(i,+el.dataset.field,el.value));if(el.tagName==='SELECT'){el.ondragover=e=>{e.preventDefault();el.classList.add('dropactive')};el.ondragleave=()=>el.classList.remove('dropactive');el.ondrop=e=>{e.preventDefault();el.classList.remove('dropactive');let val=e.dataTransfer.getData('text/plain');if([...el.options].some(o=>o.value===val)){el.value=val;set(i,+el.dataset.field,val)}}}});$('panel').querySelectorAll('[data-drag]').forEach(el=>el.ondragstart=e=>e.dataTransfer.setData('text/plain',el.dataset.drag));$('prev').onclick=()=>go(i-1);$('next').onclick=()=>i===Q.length-1?finish():go(i+1);$('clear').onclick=()=>{q.fields.forEach((f,j)=>delete S.answers[i+':'+j]);save();render()}}
+function numeric(v){if(v===undefined||String(v).trim()==='')return NaN;return Number(String(v).trim().replace(/[’'\s]/g,'').replace(',','.'))}
+function correct(f,v){if(Array.isArray(f.answer))return Array.isArray(v)&&v.length===f.answer.length&&f.answer.every(x=>v.includes(x));if(typeof f.answer==='number')return Math.abs(numeric(v)-f.answer)<.00001;return v===f.answer||(f.also||[]).includes(v)}
+function points(q,i){return q.pts*q.fields.filter((f,j)=>correct(f,get(i,j))).length/q.fields.length}function fmt(n){return Number(n.toFixed(2)).toLocaleString('de-CH',{maximumFractionDigits:2})}
+function finish(){let n=Q.filter((q,i)=>!complete(i)).length;if(!confirm(n?`${n} Aufgaben sind noch nicht vollständig beantwortet. Trotzdem auswerten?`:'Prüfung beenden und Lösungen anzeigen?'))return;S.submitted=true;save();render();window.scrollTo({top:0,behavior:'instant'})}
+function results(){let total=Q.reduce((s,q,i)=>s+points(q,i),0);let h=`<p class="meta">Auswertung · 32 Aufgaben</p><h2>Dein Ergebnis</h2><p class="score">${fmt(total)} / 98 Punkte</p><p>${fmt(total/98*100)} % · Übungsauswertung, keine offizielle VSH-Note.</p><div class="actions"><button id="print">Ergebnis drucken / als PDF speichern</button><button id="back">Zurück zur Bearbeitung</button></div>`;Q.forEach((q,i)=>{let p=points(q,i);h+=`<section class="result"><h3>${i+1}. ${esc(q.title)} <span class="${p===q.pts?'good':'bad'}">(${fmt(p)} / ${q.pts} P.)</span></h3>`;q.fields.forEach((f,j)=>{let v=get(i,j),ok=correct(f,v),a=Array.isArray(f.answer)?f.answer.join(' • '):f.answer;h+=`<div class="answerline"><strong>${esc(f.label)}</strong><br><span class="${ok?'good':'bad'}">${ok?'Richtig':'Nicht richtig / offen'}: ${esc(Array.isArray(v)?v.join(' • '):v??'–')}</span>${ok?'':`<br>Lösung: ${esc(a)}${f.also?' (auch: '+esc(f.also.join(', '))+')':''}`}</div>`});h+=`<div class="ex"><strong>Erklärung / Rechenweg</strong><br>${esc(q.ex)}</div></section>`});$('panel').innerHTML=h;$('print').onclick=()=>window.print();$('back').onclick=()=>{S.submitted=false;save();render();window.scrollTo({top:0,behavior:'instant'})}}
+$('finish').onclick=finish;$('reset').onclick=()=>{if(confirm('Alle Antworten und die bisherige Auswertung löschen?')){S={answers:{},index:0,submitted:false};save();render()}};render();
+</script></body></html>

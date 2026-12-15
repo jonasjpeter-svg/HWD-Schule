@@ -1024,7 +1024,7 @@
 <div class="subject-bar" role="tablist" aria-label="Fächer-Auswahl">
     <button type="button" class="subject-tab active" id="tab-vwl" onclick="switchSubject('vwl')">📊 VWL &amp; BWL <span class="subject-badge-soon">10 Blöcke + Quiz</span></button>
     <button type="button" class="subject-tab" id="tab-marketing" onclick="switchSubject('marketing')">📣 Marketing <span class="subject-badge-soon">3 Präsentationen + Quiz</span></button>
-    <button type="button" class="subject-tab" id="tab-rechnungswesen" onclick="switchSubject('rechnungswesen')">🧾 Rechnungswesen <span class="subject-badge-soon">9 Blöcke + Quiz</span></button>
+    <button type="button" class="subject-tab" id="tab-rechnungswesen" onclick="switchSubject('rechnungswesen')">🧾 Rechnungswesen <span class="subject-badge-soon">9 Blöcke + Quiz + VSH-Prüfung</span></button>
 </div>
 
 <div class="search-shell">
@@ -1068,6 +1068,7 @@
     <a href="#rewe-block8">Block 8: Dyn. Investition</a>
     <a href="#rewe-block9">Block 9: Fixkostenschichten</a>
     <a href="#rewe-quiz" style="background: radial-gradient(125% 95% at 62% 100%, rgba(147, 197, 253, 0.7) 0%, rgba(37, 99, 235, 0.85) 45%, #172554 100%); border-color: rgba(191, 219, 254, 0.42); color: #ffffff;">🎯 ReWe-Quiz &amp; Rangliste</a>
+    <a href="#rewe-sim" style="background: radial-gradient(125% 95% at 62% 100%, rgba(110, 231, 183, 0.45) 0%, rgba(16, 185, 129, 0.68) 45%, #064e3b 100%); border-color: rgba(167, 243, 208, 0.42); color: #ffffff;">📝 VSH-Simulationsprüfung</a>
 </nav>
 
 <div class="container">
@@ -3339,6 +3340,21 @@
                 </table>
             </div>
         </div>
+    </section>
+
+    <!-- ==================== REWE VSH SIMULATIONSPRÜFUNG ==================== -->
+    <section id="rewe-sim">
+        <span class="block-badge">Digitale Gesamtprüfung (VSH) &bull; 32 Aufgaben &bull; 98 Punkte</span>
+        <h2>Simulationsprüfung Rechnungswesen &amp; Controlling</h2>
+
+        <div class="callout" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.8rem;">
+            <div>
+                <strong>Originalgetreue VSH-Simulationsprüfung:</strong> 32 praxisnahe Aufgaben (Buchungssätze, Lückentexte, Tabellen, Drag &amp; Drop &amp; Auswertung auf 98 Punkte). Deine Eingaben werden automatisch lokal gespeichert.
+            </div>
+            <a href="HWD_VSH_Digitale_Gesamtpruefung.html" target="_blank" rel="noopener" class="quiz-btn" style="text-decoration:none; padding:0.58rem 1.15rem; font-size:0.85rem;">↗ Prüfung im neuen Tab / Vollbild öffnen</a>
+        </div>
+
+        <iframe id="rewe-sim-frame" src="HWD_VSH_Digitale_Gesamtpruefung.html" title="HWD VSH Digitale Gesamtprüfung Rechnungswesen" style="width:100%; height:920px; border:1px solid rgba(147, 197, 253, 0.34); border-radius:16px 5px 16px 5px; background:#eef3f4; display:block;" loading="lazy"></iframe>
     </section>
 
 </div><!-- Ende #panel-rechnungswesen -->
@@ -8914,6 +8930,30 @@ function startMistakeTraining(subject) {
     if (typeof cfg.progressFn === 'function') cfg.progressFn();
 }
 
+function initReweSimFrame() {
+    const frame = document.getElementById('rewe-sim-frame');
+    if (!frame) return;
+    function adjustHeight() {
+        try {
+            const doc = frame.contentDocument || frame.contentWindow.document;
+            if (!doc || !doc.body) return;
+            const h = Math.max(820, doc.documentElement.scrollHeight, doc.body.scrollHeight);
+            frame.style.height = (h + 24) + 'px';
+        } catch (e) {}
+    }
+    frame.addEventListener('load', () => {
+        adjustHeight();
+        try {
+            const doc = frame.contentDocument || frame.contentWindow.document;
+            if (doc && typeof MutationObserver !== 'undefined') {
+                const obs = new MutationObserver(() => setTimeout(adjustHeight, 40));
+                obs.observe(doc.body, { childList: true, subtree: true, attributes: true });
+            }
+        } catch (e) {}
+    });
+}
+
+initReweSimFrame();
 initGlobalSearch();
 initTileNotes();
 renderReweQuiz();
