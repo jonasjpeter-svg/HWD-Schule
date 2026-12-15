@@ -1051,26 +1051,29 @@
 <div class="hero-shell">
     <header class="hero-bento">
         <div class="hero-topbar">
-            <div class="brand-logo"><span class="brand-dot"></span> HWD.VWL &amp; BWL</div>
-            <div style="font-size: 0.8rem; color: #dbeafe; font-weight: 600;">DP / ZP Prüfungsvorbereitung</div>
+            <div class="brand-logo"><span class="brand-dot"></span> HWD.Rechnungswesen</div>
+            <div style="font-size: 0.8rem; color: #dbeafe; font-weight: 600;">Fokus: Rechnungswesen &amp; VSH-Prüfung</div>
         </div>
         <div class="hero-grid">
             <div>
-                <h1>HWD Lernkompendium<br>&amp; Prüfungs-Arena</h1>
+                <h1>Rechnungswesen<br>&amp; VSH-Prüfungs-Arena</h1>
             </div>
             <div>
-                <p class="hero-sub">Alle 10 Blöcke kompakt mit Grafiken, Formeln und einem interaktiven Prüfungs-Quiz inklusive Rangliste.</p>
-                <a href="#quiz" class="hero-cta">Direkt zum Quiz &rarr;</a>
+                <p class="hero-sub">Alle 9 ReWe-Blöcke mit Grafiken, 135 rotierenden Quizfragen (inkl. Schweizer Prüfungsnote) und der digitalen VSH-Simulationsprüfung.</p>
+                <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+                    <a href="#rewe-sim" class="hero-cta" onclick="switchSubject('rechnungswesen')">📝 Zur VSH-Prüfung &rarr;</a>
+                    <a href="#rewe-quiz" class="hero-cta" style="background: radial-gradient(120% 90% at 50% 100%, rgba(59, 130, 246, 0.14) 0%, rgba(11, 17, 32, 0.94) 85%); border-color: rgba(147, 197, 253, 0.32);" onclick="switchSubject('rechnungswesen')">🎯 Zum ReWe-Quiz &rarr;</a>
+                </div>
             </div>
         </div>
         <div class="hero-stats">
             <div class="bento-stat">
-                <div class="stat-val">10</div>
-                <div class="stat-lbl">Lernblöcke komplett</div>
+                <div class="stat-val">9 + VSH</div>
+                <div class="stat-lbl">ReWe-Blöcke &amp; 32 VSH-Aufgaben</div>
             </div>
             <div class="bento-stat">
-                <div class="stat-val">100</div>
-                <div class="stat-lbl">Rotierende VWL/BWL-Quizfragen</div>
+                <div class="stat-val">135</div>
+                <div class="stat-lbl">ReWe-Quizfragen (inkl. Note)</div>
             </div>
             <div class="bento-stat">
                 <div class="stat-val" id="hero-player-count">0</div>
@@ -1081,9 +1084,9 @@
 </div>
 
 <div class="subject-bar" role="tablist" aria-label="Fächer-Auswahl">
-    <button type="button" class="subject-tab active" id="tab-vwl" onclick="switchSubject('vwl')">📊 VWL &amp; BWL <span class="subject-badge-soon">10 Blöcke + Quiz</span></button>
-    <button type="button" class="subject-tab" id="tab-marketing" onclick="switchSubject('marketing')">📣 Marketing <span class="subject-badge-soon">3 Präsentationen + Quiz</span></button>
-    <button type="button" class="subject-tab" id="tab-rechnungswesen" onclick="switchSubject('rechnungswesen')">🧾 Rechnungswesen <span class="subject-badge-soon">9 Blöcke + Quiz + VSH-Prüfung</span></button>
+    <button type="button" class="subject-tab active" id="tab-rechnungswesen" onclick="switchSubject('rechnungswesen')">🧾 Rechnungswesen <span class="subject-badge-soon">Fokus · 9 Blöcke + Quiz + VSH</span></button>
+    <button type="button" class="subject-tab" id="tab-vwl" onclick="switchSubject('vwl')">📊 VWL &amp; BWL <span class="subject-badge-soon">Abgeschlossen</span></button>
+    <button type="button" class="subject-tab" id="tab-marketing" onclick="switchSubject('marketing')">📣 Marketing <span class="subject-badge-soon">Abgeschlossen</span></button>
 </div>
 
 <div class="search-shell">
@@ -1095,7 +1098,7 @@
     <div id="global-search-results" class="search-results" role="listbox" aria-label="Suchergebnisse"></div>
 </div>
 
-<nav id="nav-vwl">
+<nav id="nav-vwl" style="display:none;">
     <a href="#block1-2">Blöcke 1–2</a>
     <a href="#block3">Block 3</a>
     <a href="#block4-5">Blöcke 4–5</a>
@@ -1116,7 +1119,7 @@
     <a href="#mkt-quiz" style="background: radial-gradient(125% 95% at 62% 100%, rgba(147, 197, 253, 0.7) 0%, rgba(37, 99, 235, 0.85) 45%, #172554 100%); border-color: rgba(191, 219, 254, 0.42); color: #ffffff;">🎯 Marketing-Quiz &amp; Rangliste</a>
 </nav>
 
-<nav id="nav-rechnungswesen" style="display:none;">
+<nav id="nav-rechnungswesen">
     <a href="#rewe-block1">Block 1: Bilanz, ER &amp; Buchung</a>
     <a href="#rewe-block2">Block 2: Kennzahlen &amp; Analyse</a>
     <a href="#rewe-block3">Block 3: Stille Reserven</a>
@@ -1131,7 +1134,7 @@
 </nav>
 
 <div class="container">
-<div id="panel-vwl" class="subject-panel active">
+<div id="panel-vwl" class="subject-panel">
 
     <!-- ==================== BLÖCKE 1 & 2 ==================== -->
     <section id="block1-2">
@@ -2116,7 +2119,7 @@
                             <th>Gesamtpunkte</th>
                             <th>Gelöste Quizze</th>
                             <th>Bestwert</th>
-                            <th>Ø-Quote</th>
+                            <th>Ø-Quote / Note</th>
                         </tr>
                     </thead>
                     <tbody id="leaderboard-body"></tbody>
@@ -2497,7 +2500,7 @@
             <div class="table-wrap" style="margin:0;">
                 <table>
                     <thead>
-                        <tr><th>Platz</th><th>Name</th><th>Gesamtpunkte</th><th>Gelöste Quizze</th><th>Bestwert</th><th>Ø-Quote</th></tr>
+                        <tr><th>Platz</th><th>Name</th><th>Gesamtpunkte</th><th>Gelöste Quizze</th><th>Bestwert</th><th>Ø-Quote / Note</th></tr>
                     </thead>
                     <tbody id="mkt-leaderboard-body"></tbody>
                 </table>
@@ -2507,7 +2510,7 @@
 
 </div><!-- Ende #panel-marketing -->
 
-<div id="panel-rechnungswesen" class="subject-panel">
+<div id="panel-rechnungswesen" class="subject-panel active">
 
     <!-- ==================== REWE BLOCK 1 (KOMPAKT IN EINER KACHEL) ==================== -->
     <section id="rewe-block1">
@@ -3393,7 +3396,7 @@
             <div class="table-wrap" style="margin:0;">
                 <table>
                     <thead>
-                        <tr><th>Platz</th><th>Name</th><th>Gesamtpunkte</th><th>Gelöste Quizze</th><th>Bestwert</th><th>Ø-Quote</th></tr>
+                        <tr><th>Platz</th><th>Name</th><th>Gesamtpunkte</th><th>Gelöste Quizze</th><th>Bestwert</th><th>Ø-Quote / Note</th></tr>
                     </thead>
                     <tbody id="rewe-leaderboard-body"></tbody>
                 </table>
@@ -4896,18 +4899,20 @@ function checkQuiz() {
     });
 
     const pct = Math.round((score / activeQuiz.length) * 100);
+    const note = calcSwissGrade(score, activeQuiz.length);
+    const noteLbl = formatSwissGrade(note);
     const banner = document.getElementById('motivation-banner');
     let msg = '';
     let cls = 'keepgoing';
     if (pct >= 85) {
         cls = 'great';
-        msg = `🏆 Überragend! ${score} von ${activeQuiz.length} Punkten (${pct}%) – Du bist absolut prüfungsreif!`;
-    } else if (pct >= 65) {
+        msg = `🇨🇭 ${noteLbl} · ${score} von ${activeQuiz.length} Punkten (${pct}%) – Hervorragendes Ergebnis!`;
+    } else if (note >= 4) {
         cls = 'good';
-        msg = `🚀 Stark gemacht! ${score} von ${activeQuiz.length} Punkten (${pct}%) – Noch eine Runde und du knackst die 90%!`;
+        msg = `🇨🇭 ${noteLbl} · ${score} von ${activeQuiz.length} Punkten (${pct}%) – Weiter festigen und rote Erklärungen prüfen.`;
     } else {
         cls = 'keepgoing';
-        msg = `💪 Weiter so! ${score} von ${activeQuiz.length} Punkten (${pct}%) – Schau dir die roten Erklärungen an und starte direkt die nächste Runde!`;
+        msg = `🇨🇭 ${noteLbl} · ${score} von ${activeQuiz.length} Punkten (${pct}%) – Nutze das Fehler-Training für die nächste Runde.`;
     }
     banner.className = 'motivation-banner ' + cls;
     banner.textContent = msg;
@@ -5011,6 +5016,16 @@ function loginPlayerFrom(inputId) {
     renderLeaderboard();
 }
 
+function calcSwissGrade(score, total) {
+    if (!total || total <= 0) return 1.0;
+    return Math.min(6, Math.max(1, Math.round((1 + (score / total) * 5) * 10) / 10));
+}
+
+function formatSwissGrade(note) {
+    const status = note >= 4.0 ? 'Bestanden' : 'Ungenügend';
+    return `Note ${note.toFixed(1)} (${status})`;
+}
+
 function renderLeaderboard() {
     const players = getPlayers();
     const sorted = Object.entries(players).sort((a, b) => b[1].points - a[1].points || b[1].best - a[1].best);
@@ -5027,7 +5042,8 @@ function renderLeaderboard() {
             if (name === currentPlayer) tr.className = 'leaderboard-row-me';
             const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}.`;
             const avg = st.totalPossible ? Math.round((st.points / st.totalPossible) * 100) : 0;
-            tr.innerHTML = `<td>${medal}</td><td>${name}</td><td><strong>${st.points}</strong></td><td>${st.runs}</td><td>${st.best} / 12</td><td>${avg}%</td>`;
+            const avgNote = st.totalPossible ? calcSwissGrade(st.points, st.totalPossible).toFixed(1) : '–';
+            tr.innerHTML = `<td>${medal}</td><td>${name}</td><td><strong>${st.points}</strong></td><td>${st.runs}</td><td>${st.best} / 12</td><td>${avg}% &middot; Note ${avgNote}</td>`;
             tbody.appendChild(tr);
         });
     });
@@ -5060,9 +5076,9 @@ document.getElementById('quiz-container').addEventListener('click', () => setTim
 document.getElementById('quiz-container').addEventListener('drop', () => setTimeout(updateProgress, 40));
 
 const origRenderQuiz = renderQuiz;
-renderQuiz = function() {
+renderQuiz = function(customQuestions) {
     roundScored = false;
-    origRenderQuiz();
+    origRenderQuiz(customQuestions);
     updateProgress();
 };
 
@@ -6566,12 +6582,14 @@ function checkMktQuiz() {
     });
 
     const pct = Math.round((score / activeMktQuiz.length) * 100);
+    const note = calcSwissGrade(score, activeMktQuiz.length);
+    const noteLbl = formatSwissGrade(note);
     const banner = document.getElementById('mkt-motivation-banner');
     let msg = '';
     let cls = 'keepgoing';
-    if (pct >= 85) { cls = 'great'; msg = `🏆 Überragend! ${score} von ${activeMktQuiz.length} Punkten (${pct}%) – Du bist topfit für die Marketing-Prüfung!`; }
-    else if (pct >= 65) { cls = 'good'; msg = `🚀 Stark gemacht! ${score} von ${activeMktQuiz.length} Punkten (${pct}%) – Noch eine Runde bis zur 90%-Marke!`; }
-    else { cls = 'keepgoing'; msg = `💪 Weiter so! ${score} von ${activeMktQuiz.length} Punkten (${pct}%) – Lies die roten Erklärungen und starte direkt die nächste Runde!`; }
+    if (pct >= 85) { cls = 'great'; msg = `🇨🇭 ${noteLbl} · ${score} von ${activeMktQuiz.length} Punkten (${pct}%) – Hervorragendes Ergebnis!`; }
+    else if (note >= 4) { cls = 'good'; msg = `🇨🇭 ${noteLbl} · ${score} von ${activeMktQuiz.length} Punkten (${pct}%) – Solide Leistung, weiter festigen.`; }
+    else { cls = 'keepgoing'; msg = `🇨🇭 ${noteLbl} · ${score} von ${activeMktQuiz.length} Punkten (${pct}%) – Nutze das Fehler-Training für die nächste Runde.`; }
     banner.className = 'motivation-banner ' + cls;
     banner.textContent = msg;
 
@@ -8533,12 +8551,14 @@ function checkReweQuiz() {
     });
 
     const pct = Math.round((score / activeReweQuiz.length) * 100);
+    const note = calcSwissGrade(score, activeReweQuiz.length);
+    const noteLbl = formatSwissGrade(note);
     const banner = document.getElementById('rewe-motivation-banner');
     let msg = '';
     let cls = 'keepgoing';
-    if (pct >= 85) { cls = 'great'; msg = `🏆 Überragend! ${score} von ${activeReweQuiz.length} Punkten (${pct}%) – Du hast Rechnungswesen Block 1 voll im Griff!`; }
-    else if (pct >= 65) { cls = 'good'; msg = `🚀 Stark gemacht! ${score} von ${activeReweQuiz.length} Punkten (${pct}%) – Noch eine Runde bis zur 90%-Marke!`; }
-    else { cls = 'keepgoing'; msg = `💪 Weiter so! ${score} von ${activeReweQuiz.length} Punkten (${pct}%) – Schau dir die Erklärungen an und starte direkt die nächste Runde!`; }
+    if (pct >= 85) { cls = 'great'; msg = `🇨🇭 ${noteLbl} · ${score} von ${activeReweQuiz.length} Punkten (${pct}%) – Hervorragendes Ergebnis in Rechnungswesen!`; }
+    else if (note >= 4) { cls = 'good'; msg = `🇨🇭 ${noteLbl} · ${score} von ${activeReweQuiz.length} Punkten (${pct}%) – Solide bestanden, jetzt mit dem Fehler-Training noch weiter steigern.`; }
+    else { cls = 'keepgoing'; msg = `🇨🇭 ${noteLbl} · ${score} von ${activeReweQuiz.length} Punkten (${pct}%) – Nutze das Fehler-Training gezielt für deine Schwachstellen.`; }
     banner.className = 'motivation-banner ' + cls;
     banner.textContent = msg;
 
